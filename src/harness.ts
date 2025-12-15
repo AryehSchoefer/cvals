@@ -15,10 +15,18 @@ export type EvalResult<T = string> = {
   latencyMs: number;
 };
 
+export type QualityCriteria = {
+  taskDescription: string;
+  criteria: string[];
+};
+
 export type EvalConfig<T = string> = {
   name: string;
   testCases: TestCase<T>[];
-  judge: (response: string, expected: T) => boolean | number;
+  judge: (
+    response: string,
+    expected: T,
+  ) => boolean | number | Promise<boolean | number>;
   model?: string;
   systemPrompt?: string;
 };
@@ -36,7 +44,7 @@ export async function runEval<T = string>(
     const response = await ask(testCase.prompt, config.model);
     const latencyMs = Date.now() - start;
 
-    const judgeResult = config.judge(response, testCase.expected);
+    const judgeResult = await config.judge(response, testCase.expected);
     const passed =
       typeof judgeResult === "boolean" ? judgeResult : judgeResult >= 0.5;
     const score =
@@ -45,7 +53,9 @@ export async function runEval<T = string>(
     results.push({ testCase, response, passed, score, latencyMs });
 
     const icon = passed ? "✅" : "❌";
-    console.log(`${icon} [${testCase.id}] ${testCase.prompt.slice(0, 40)}...`);
+    console.log(
+      `${icon} [${testCase.id}] ${testCase.prompt.slice(0, 50)}... - Response: ${response.slice(0, 15)}`,
+    );
   }
 
   return results;
