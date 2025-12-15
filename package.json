@@ -7,7 +7,8 @@
   "scripts": {
     "test-api": "tsx --env-file=.env src/test-api.ts",
     "eval": "tsx --env-file=.env src/run-eval.ts",
-    "eval:factual": "tsx --env-file=.env src/evals/factual.ts"
+    "eval:factual": "tsx --env-file=.env src/evals/factual.ts",
+    "eval:reasoning": "tsx --env-file=.env src/evals/reasoning.ts"
   },
   "keywords": [],
   "author": "",
