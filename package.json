@@ -1,0 +1,24 @@
+{
+  "name": "cvals",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test-api": "tsx --env-file=.env src/test-api.ts",
+    "eval": "tsx --env-file=.env src/run-eval.ts",
+    "eval:factual": "tsx --env-file=.env src/evals/factual.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.25.0",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.2"
+  }
+}
