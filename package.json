@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "main": "index.js",
+  "main": "src/run-eval.js",
   "scripts": {
-    "test-api": "tsx --env-file=.env src/test-api.ts",
+    "compare": "tsx --env-file=.env src/compare.ts",
     "eval": "tsx --env-file=.env src/run-eval.ts",
     "eval:factual": "tsx --env-file=.env src/evals/factual.ts",
     "eval:reasoning": "tsx --env-file=.env src/evals/reasoning.ts",
