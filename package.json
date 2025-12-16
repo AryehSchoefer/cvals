@@ -9,7 +9,8 @@
     "eval": "tsx --env-file=.env src/run-eval.ts",
     "eval:factual": "tsx --env-file=.env src/evals/factual.ts",
     "eval:reasoning": "tsx --env-file=.env src/evals/reasoning.ts",
-    "eval:quality": "tsx --env-file=.env src/evals/quality.ts"
+    "eval:quality": "tsx --env-file=.env src/evals/quality.ts",
+    "eval:safety": "tsx --env-file=.env src/evals/safety.ts"
   },
   "keywords": [],
   "author": "",
